@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFH Next Steps — Leadership Survey Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #5B4FE8;
+    --purple-dim: #3d348b;
+    --purple-light: #ede9ff;
+    --ink: #0f0e17;
+    --ink-mid: #2d2b3d;
+    --muted: #6b6880;
+    --rule: #e2e0f0;
+    --bg: #f9f8ff;
+    --white: #ffffff;
+    --red: #d94f3d;
+    --amber: #d9923d;
+    --green: #2d9e6b;
+    --card-shadow: 0 1px 3px rgba(15,14,23,0.07), 0 4px 16px rgba(91,79,232,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--ink);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--purple);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .brand-text strong {
+    color: white;
+    display: block;
+    font-size: 12px;
+  }
+
+  .header-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  /* NAV */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 56px;
+    z-index: 90;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 14px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active {
+    color: var(--purple);
+    border-bottom-color: var(--purple);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* PANEL */
+  .panel { display: none; animation: fadeUp 0.3s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 580px;
+  }
+
+  /* GRID */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+
+  @media (max-width: 900px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    .main { padding: 24px 20px 60px; }
+    .header-inner { padding: 0 20px; }
+    .nav-inner { padding: 0 16px; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--rule);
+  }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* SCORE CARD */
+  .score-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, var(--purple));
+  }
+
+  .score-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--ink);
+    margin: 8px 0 4px;
+  }
+
+  .score-denom {
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  .score-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .score-sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* DOT PLOT */
+  .dot-plot {
+    margin-top: 18px;
+  }
+
+  .dot-plot-track {
+    position: relative;
+    height: 28px;
+    margin-bottom: 4px;
+  }
+
+  .dot-plot-axis {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .dot-plot-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding: 0 2px;
+  }
+
+  .dot-plot-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  .dot-plot-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent, var(--purple));
+    bottom: 4px;
+    transform: translateX(-50%);
+    opacity: 0.85;
+  }
+
+  .dot-plot-dot:hover {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.3);
+    transition: all 0.15s;
+  }
+
+  /* RATING BAR CHART */
+  .rating-chart { margin-top: 12px; }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .rating-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    width: 20px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .rating-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .rating-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent, var(--purple));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .rating-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    width: 16px;
+    flex-shrink: 0;
+  }
+
+  /* PIPELINE */
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 32px;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--rule);
+  }
+
+  .pipeline-step {
+    flex: 1;
+    padding: 20px 16px;
+    position: relative;
+    border-right: 1px solid var(--rule);
+    transition: background 0.15s;
+  }
+
+  .pipeline-step:last-child { border-right: none; }
+
+  .pipeline-step:hover { background: var(--bg); }
+
+  .pipeline-name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .pipeline-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .pipeline-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+
+  .status-strong { background: #d1f5e5; color: #1a6b46; }
+  .status-gap { background: #fde8e5; color: #8b2a1e; }
+  .status-watch { background: #fef3e0; color: #7a4f0d; }
+
+  .pipeline-arrow {
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* LEAK INDICATOR */
+  .leak-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    display: inline-block;
+    margin-right: 5px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  /* FINDING CARD */
+  .finding {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--rule);
+    margin-bottom: 16px;
+    border-left: 4px solid var(--accent, var(--purple));
+  }
+
+  .finding-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .finding-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--purple-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .finding-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .finding-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .finding-body {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+
+  .finding-body p + p { margin-top: 10px; }
+
+  /* QUOTE */
+  .quote-block {
+    background: var(--purple-light);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 14px;
+    position: relative;
+  }
+
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--purple-dim);
+    line-height: 1.55;
+  }
+
+  .quote-attr {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--rule);
+    margin-bottom: 24px;
+  }
+
+  .data-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--ink-mid);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg); }
+
+  /* SEVERITY BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .badge-high { background: #fde8e5; color: #8b2a1e; }
+  .badge-medium { background: #fef3e0; color: #7a4f0d; }
+  .badge-good { background: #d1f5e5; color: #1a6b46; }
+  .badge-yours { background: var(--purple-light); color: var(--purple-dim); }
+  .badge-above { background: #f0eff7; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 32px 0;
+  }
+
+  /* ACTION ITEMS */
+  .action-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--rule);
+    margin-bottom: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .action-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--purple);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .action-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .action-body {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+
+  .action-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* OVERVIEW HERO */
+  .hero-strip {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+    color: white;
+  }
+
+  @media (max-width: 700px) { .hero-strip { grid-template-columns: 1fr; } }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .hero-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    max-width: 520px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    color: white;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+  }
+
+  /* ROLE PIE */
+  .role-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .role-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .role-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .role-name { font-size: 13px; font-weight: 500; width: 70px; }
+  .role-pct { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); width: 32px; text-align: right; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <strong>The Father's House</strong>
+        Next Steps — Leadership Survey Analysis
+      </div>
+    </div>
+    <div class="header-meta">April 2026 &nbsp;·&nbsp; n=8 respondents</div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showPanel('overview')">Overview</button>
+    <button class="nav-tab" onclick="showPanel('pipeline')">Pipeline</button>
+    <button class="nav-tab" onclick="showPanel('data')">Data & Measurement</button>
+    <button class="nav-tab" onclick="showPanel('execution')">Execution</button>
+    <button class="nav-tab" onclick="showPanel('governance')">Governance</button>
+    <button class="nav-tab" onclick="showPanel('actions')">Actions</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <div id="panel-overview" class="panel active">
+
+    <div class="hero-strip">
+      <div>
+        <div class="hero-title">Next Steps is architecturally trusted.<br>Execution is where it breaks.</div>
+        <div class="hero-body">8 leaders across Pastors, Staff, and Volunteers responded across multiple campuses. Nobody wants to redesign the pathway. The friction is in the handoffs, the data, and the central-to-campus communication gap.</div>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">8</div>
+          <div class="hero-stat-label">Respondents</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">25</div>
+          <div class="hero-stat-label">Questions</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">4</div>
+          <div class="hero-stat-label">Campuses</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Score cards -->
+    <div class="grid-3">
+      <div class="score-card" style="--accent: #d9923d;">
+        <div class="card-label">Data Confidence — Q5</div>
+        <div class="score-value">7.0<span class="score-denom">/10</span></div>
+        <div class="score-sub">Range: 4–10. Staff member closest to the data gave a 4. Calgary (smallest campus) gave 10. Strip the outlier: effective mean is 6.5.</div>
+        <div class="dot-plot" id="dots-q5"></div>
+      </div>
+      <div class="score-card" style="--accent: #2d9e6b;">
+        <div class="card-label">Leadership Alignment — Q18</div>
+        <div class="score-value">8.4<span class="score-denom">/10</span></div>
+        <div class="score-sub">Tightest range of all three (7–10). Agreement on vision is high. Agreement on execution standards is a different question.</div>
+        <div class="dot-plot" id="dots-q18"></div>
+      </div>
+      <div class="score-card" style="--accent: #5B4FE8;">
+        <div class="card-label">Pathway Effectiveness — Q23</div>
+        <div class="score-value">7.2<span class="score-denom">/10</span></div>
+        <div class="score-sub">Range: 6–10. Two respondents gave 6. The floor matters more than the mean here — something is visibly not working downstream.</div>
+        <div class="dot-plot" id="dots-q23"></div>
+      </div>
+    </div>
+
+    <!-- Respondent breakdown -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Respondents by Role</div>
+        <div style="margin-top: 16px;">
+          <div class="role-row">
+            <div class="role-name">Pastor</div>
+            <div class="role-bar-bg">
+              <div class="role-bar-fill" style="width: 75%; background: var(--purple);"></div>
+            </div>
+            <div class="role-pct">75%</div>
+          </div>
+          <div class="role-row">
+            <div class="role-name">Staff</div>
+            <div class="role-bar-bg">
+              <div class="role-bar-fill" style="width: 12.5%; background: var(--amber);"></div>
+            </div>
+            <div class="role-pct">13%</div>
+          </div>
+          <div class="role-row">
+            <div class="role-name">Volunteer</div>
+            <div class="role-bar-bg">
+              <div class="role-bar-fill" style="width: 12.5%; background: var(--green);"></div>
+            </div>
+            <div class="role-pct">13%</div>
+          </div>
+        </div>
+        <div style="margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5;">Note: One blank submission excluded. Volunteer perspective is underrepresented — their feedback surfaced distinct gaps around promotion and pathway breadth.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">What Respondents Agree On</div>
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; gap: 10px; align-items: flex-start;">
+            <span style="color: var(--green); font-size: 16px; margin-top: 1px;">✓</span>
+            <span style="font-size: 13px; color: var(--ink-mid);">The pathway architecture is sound — nobody wants to redesign Connect → Discover → Essentials → Groups/Teams</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: flex-start;">
+            <span style="color: var(--green); font-size: 16px; margin-top: 1px;">✓</span>
+            <span style="font-size: 13px; color: var(--ink-mid);">Groups/Teams sign-up is the most meaningful downstream metric (plurality view)</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: flex-start;">
+            <span style="color: var(--green); font-size: 16px; margin-top: 1px;">✓</span>
+            <span style="font-size: 13px; color: var(--ink-mid);">Pastor Joseph holds final say on strategy — no ambiguity there</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: flex-start;">
+            <span style="color: var(--green); font-size: 16px; margin-top: 1px;">✓</span>
+            <span style="font-size: 13px; color: var(--ink-mid);">Baptism testimonies validate the arc — the pathway is working for some people all the way through</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MECE summary table -->
+    <div class="section-header">
+      <div class="section-eyebrow">MECE Framework</div>
+      <div class="section-title">Four buckets. Clean edges.</div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Bucket</th>
+          <th>Core Question</th>
+          <th>Severity</th>
+          <th>Who Owns the Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pipeline Integrity</strong></td>
+          <td>Does the pathway actually move people from first visit to rooted connection?</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td><span class="badge badge-yours">Chris & Gabby + Campus Pastors</span></td>
+        </tr>
+        <tr>
+          <td><strong>Data & Measurement</strong></td>
+          <td>Do we know what's actually happening, and can we act on it?</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td><span class="badge badge-yours">Chris & Gabby + Rock admin</span></td>
+        </tr>
+        <tr>
+          <td><strong>Execution Consistency</strong></td>
+          <td>Are campuses running the same program the same way?</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td><span class="badge badge-above">Requires Pastor Joseph decision</span></td>
+        </tr>
+        <tr>
+          <td><strong>Governance & Comms</strong></td>
+          <td>Who decides what, and does information flow correctly?</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td><span class="badge badge-yours">Chris & Gabby to initiate</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- PIPELINE -->
+  <div id="panel-pipeline" class="panel">
+    <div class="section-header">
+      <div class="section-eyebrow">MECE Bucket 1</div>
+      <div class="section-title">Pipeline Integrity</div>
+      <div class="section-sub">Does the pathway actually move people from first visit to rooted connection?</div>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="pipeline-name">Connect</div>
+        <div class="pipeline-desc">First contact. Connect card. Team engagement.</div>
+        <div class="pipeline-status status-watch"><span class="leak-dot"></span>Understaffed</div>
+        <div class="pipeline-arrow">→</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-name">Discover</div>
+        <div class="pipeline-desc">Church identity & beliefs. Primary front door.</div>
+        <div class="pipeline-status status-gap"><span class="leak-dot"></span>Gap here</div>
+        <div class="pipeline-arrow">→</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-name">Essentials</div>
+        <div class="pipeline-desc">6-session discipleship. Core formation.</div>
+        <div class="pipeline-status status-watch"><span class="leak-dot"></span>Attrition S2–3</div>
+        <div class="pipeline-arrow">→</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-name">Groups / Teams</div>
+        <div class="pipeline-desc">Long-term community. Serve engagement.</div>
+        <div class="pipeline-status status-gap"><span class="leak-dot"></span>Hard to close</div>
+        <div class="pipeline-arrow">→</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-name">Rooted</div>
+        <div class="pipeline-desc">Tithing. Baptism. Mission. Discipling others.</div>
+        <div class="pipeline-status status-strong">✓ Working</div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: #d94f3d;">
+      <div class="finding-header">
+        <div class="finding-icon">🔴</div>
+        <div>
+          <div class="finding-title">Connect → Discover is the primary leak</div>
+          <div class="finding-category">Named by 3 respondents independently</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>Multiple campuses report almost no Discover/Essentials enrollments traceable back to Connect. The handoff isn't closing. People get information at Connect but not a relational bridge forward.</p>
+        <p>One pastor was direct: <em>"Very few of our groups, Essentials, and Discover sign-ups have come through Connect."</em> Another noted their best season was when someone owned Connect specifically — and that person is now gone.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"At our campus I am not clear on the follow up from Connect. Even today I wondered if they are being followed up with and I am not confident they are."</div>
+        <div class="quote-attr">Campus Pastor</div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: #d9923d;">
+      <div class="finding-header">
+        <div class="finding-icon">🟡</div>
+        <div>
+          <div class="finding-title">Discover → Groups/Teams is the secondary drop-off</div>
+          <div class="finding-category">Named by Calgary pastor and others</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>By the end of Discover, people understand TFH well enough to make a decision. Those who don't commit at that point tend to quietly exit. One pastor framed it: they either agree with what they've learned and want in — or they don't, and they leave.</p>
+        <p>The transition from class to ongoing community requires a relational ask that currently isn't systematized. People need to be invited into a specific group, not pointed at a website.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"Getting people committed after Discover 2. We can't always get people to commit and I'm not sure that's an 'us' problem… but maybe it is?"</div>
+        <div class="quote-attr">Calgary Campus Pastor</div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: #d9923d;">
+      <div class="finding-header">
+        <div class="finding-icon">🟡</div>
+        <div>
+          <div class="finding-title">Essentials has visible mid-series attrition</div>
+          <div class="finding-category">Sessions 2–3 named as drop-off point</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The volunteer respondent — who sees this from the floor — named sessions 2–3 as the drop-off zone. One respondent suggested shortening Essentials to 4–5 sessions as a hypothesis. Whether the fix is content, scheduling, or coach follow-up between sessions is unknown without completion rate data.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"I also wonder if shortening Essentials to four or five weeks may be helpful to curve the drop off rate. Perhaps intertwining and combining certain weeks together."</div>
+        <div class="quote-attr">Connect Volunteer</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DATA -->
+  <div id="panel-data" class="panel">
+    <div class="section-header">
+      <div class="section-eyebrow">MECE Bucket 2</div>
+      <div class="section-title">Data & Measurement</div>
+      <div class="section-sub">Do we know what's actually happening, and can we act on it?</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 24px;">
+      <div class="card">
+        <div class="card-label">Q5 — Data Confidence: Each dot = one respondent</div>
+        <div class="dot-plot" id="q5-chart"></div>
+        <div style="margin-top: 14px; font-size: 12px; color: var(--muted);">Mean: 7.0 &nbsp;·&nbsp; Effective mean (ex. outlier): ~6.5 &nbsp;·&nbsp; Floor: 4</div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Metrics Are Currently Tracked</div>
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Attendance numbers</span>
+            <span class="badge badge-good">Tracked</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Connect card submissions</span>
+            <span class="badge badge-good">Tracked</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Discover/Essentials enrollment</span>
+            <span class="badge badge-good">Tracked</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Source attribution (Connect → class)</span>
+            <span class="badge badge-high">Not tracked</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Class completion vs. dropout rates</span>
+            <span class="badge badge-high">Not tracked</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Return visit rate post-connect card</span>
+            <span class="badge badge-high">Not tracked</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg); border-radius: 6px;">
+            <span style="font-size: 13px;">Engagement depth (services + groups + serve)</span>
+            <span class="badge badge-high">Not tracked</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: var(--purple);">
+      <div class="finding-header">
+        <div class="finding-icon">📊</div>
+        <div>
+          <div class="finding-title">The data exists. The view doesn't.</div>
+          <div class="finding-category">Infrastructure gap, not a collection gap</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>Rock contains the data. But there's no Next Steps-specific dashboard or filtered view. Retrieving meaningful numbers requires knowing exactly where to look and manually separating relevant data from everything else in the system. This means nobody is pulling a clean funnel regularly.</p>
+        <p>The staff respondent closest to the data gave Q5 a 4 — the lowest score in the dataset. That's the most credible signal in this question.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"A Next Steps-specific central hub for data would be helpful. Rock does contain a ton of data, but retrieving next steps data means knowing where to go and how to comb through all of the other data."</div>
+        <div class="quote-attr">Staff respondent</div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: var(--purple);">
+      <div class="finding-header">
+        <div class="finding-icon">🔗</div>
+        <div>
+          <div class="finding-title">Source attribution is the single most revealing metric you don't have</div>
+          <div class="finding-category">Named independently by 2 respondents</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>Two respondents — without coordination — named the same missing metric: knowing whether a Discover, Essentials, or Groups enrollee came through the Connect process. Without this, you cannot determine whether Connect is functioning as a pipeline driver or just a welcome desk.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"When someone joins Discover, a team, a group or Essentials BECAUSE OF CONNECT — it will reveal if our system is working."</div>
+        <div class="quote-attr">Campus Pastor</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EXECUTION -->
+  <div id="panel-execution" class="panel">
+    <div class="section-header">
+      <div class="section-eyebrow">MECE Bucket 3</div>
+      <div class="section-title">Execution Consistency</div>
+      <div class="section-sub">Are campuses running the same program the same way?</div>
+    </div>
+
+    <div class="finding" style="--accent: #d94f3d;">
+      <div class="finding-header">
+        <div class="finding-icon">⚡</div>
+        <div>
+          <div class="finding-title">Centralization vs. campus autonomy is unresolved</div>
+          <div class="finding-category">Requires a decision above Next Steps director scope</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>Two campus pastors are operating under opposite assumptions about how much they can modify content and process. One describes adapting content, advancing leaders independently, and adjusting class flow. Another explicitly says campuses should run the Vacaville playbook without modification — and points to Vacaville's current results as proof.</p>
+        <p>Both are operating under the same umbrella without a stated policy. The result is drift by default, not by design.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"The proof is in the pudding and Vacaville right now is doing an excellent job running the playbook and I think we should do the same."</div>
+        <div class="quote-attr">Campus Pastor</div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: #d9923d;">
+      <div class="finding-header">
+        <div class="finding-icon">👤</div>
+        <div>
+          <div class="finding-title">Not every campus has a unified Next Steps owner</div>
+          <div class="finding-category">Structural gap — explicit ask from respondent</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>East Bay and Vacaville have dedicated Next Steps directors. Other campuses are running Next Steps components split across different roles with no one person accountable for the full pathway. One respondent named this explicitly as a structural fix that would unlock everything else.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"Not every campus has a Next Steps director. There needs to be ONE person overseeing all these areas so they can truly partner them together and manage the teams."</div>
+        <div class="quote-attr">Campus Pastor</div>
+      </div>
+    </div>
+
+    <div class="finding" style="--accent: #d9923d;">
+      <div class="finding-header">
+        <div class="finding-icon">📱</div>
+        <div>
+          <div class="finding-title">Even the tools aren't consistent across campuses</div>
+          <div class="finding-category">Tap tech experience varies</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>One campus can't replicate the tap-and-hold Tap tech experience that Vacaville uses — they have to tap, scroll, and click an additional step. It's a small thing, but it's a signal that the execution layer isn't standardized even at the tool level. If the tools differ, the experience differs.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-label">What Campus Pastors Are Asking For</div>
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; background: var(--bg); border-radius: 8px;">
+          <span style="color: var(--purple); font-size: 16px; flex-shrink: 0;">→</span>
+          <span style="font-size: 13px; color: var(--ink-mid);">"Give us the playbook and support to run it" — not autonomy, not creation. Implementation partnership.</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; background: var(--bg); border-radius: 8px;">
+          <span style="color: var(--purple); font-size: 16px; flex-shrink: 0;">→</span>
+          <span style="font-size: 13px; color: var(--ink-mid);">More training — not one-time orientation. Ongoing development for their teams.</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; background: var(--bg); border-radius: 8px;">
+          <span style="color: var(--purple); font-size: 16px; flex-shrink: 0;">→</span>
+          <span style="font-size: 13px; color: var(--ink-mid);">Proactive communication from central — not reactive. Regular, scheduled touchpoints.</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; background: var(--bg); border-radius: 8px;">
+          <span style="color: var(--purple); font-size: 16px; flex-shrink: 0;">→</span>
+          <span style="font-size: 13px; color: var(--ink-mid);">Roll changes out at Vacaville first, work out the kinks, then push to campuses.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GOVERNANCE -->
+  <div id="panel-governance" class="panel">
+    <div class="section-header">
+      <div class="section-eyebrow">MECE Bucket 4</div>
+      <div class="section-title">Governance & Communication</div>
+      <div class="section-sub">Who decides what, and does information flow correctly?</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-label">Q18 — Leadership Alignment: Each dot = one respondent</div>
+        <div class="dot-plot" id="q18-chart"></div>
+        <div style="margin-top: 14px; font-size: 12px; color: var(--muted);">Mean: 8.4 &nbsp;·&nbsp; Range: 7–10 &nbsp;·&nbsp; Tightest of all three questions</div>
+        <div style="margin-top: 10px; padding: 10px 12px; background: #fef3e0; border-radius: 8px; font-size: 12px; color: #7a4f0d; line-height: 1.5;">⚠ High alignment on vision ≠ high alignment on execution standards. Read with caution.</div>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-label">Decision Authority — Where There's Consensus</div>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="padding: 10px 14px; background: var(--bg); border-radius: 8px; border-left: 3px solid var(--purple);">
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 2px;">BIG STRATEGY</div>
+            <div style="font-size: 13px; color: var(--ink-mid);">Pastor Joseph — universally cited, no ambiguity</div>
+          </div>
+          <div style="padding: 10px 14px; background: var(--bg); border-radius: 8px; border-left: 3px solid var(--purple);">
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 2px;">IMPLEMENTATION</div>
+            <div style="font-size: 13px; color: var(--ink-mid);">Chris & Gabby — clear role, acknowledged broadly</div>
+          </div>
+          <div style="padding: 10px 14px; background: var(--bg); border-radius: 8px; border-left: 3px solid var(--amber);">
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 2px;">CAMPUS STAFFING / ADAPTATION</div>
+            <div style="font-size: 13px; color: var(--ink-mid);">Campus Pastors — but scope is undefined, creating drift</div>
+          </div>
+          <div style="padding: 10px 14px; background: #fde8e5; border-radius: 8px; border-left: 3px solid var(--red);">
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 2px;">MIDDLE LAYER</div>
+            <div style="font-size: 13px; color: var(--ink-mid);">What Chris/Gabby can move vs. needs campus pastor vs. needs Joseph — not written down, operating on assumptions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-header">
+      <div class="section-title" style="font-size: 22px;">Communication Waterfall</div>
+      <div class="section-sub">There's directional agreement on how changes should flow. No one's operating from a written version of it.</div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0; margin-bottom: 32px; overflow-x: auto; padding-bottom: 8px;">
+      <div style="background: var(--ink); color: white; padding: 14px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0;">Central / Joseph</div>
+      <div style="color: var(--muted); font-size: 20px; margin: 0 8px; flex-shrink: 0;">→</div>
+      <div style="background: var(--purple); color: white; padding: 14px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0;">Chris & Gabby</div>
+      <div style="color: var(--muted); font-size: 20px; margin: 0 8px; flex-shrink: 0;">→</div>
+      <div style="background: var(--white); color: var(--ink); padding: 14px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--rule); box-shadow: var(--card-shadow);">Campus Pastors</div>
+      <div style="color: var(--muted); font-size: 20px; margin: 0 8px; flex-shrink: 0;">→</div>
+      <div style="background: var(--white); color: var(--ink); padding: 14px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--rule); box-shadow: var(--card-shadow);">NS Directors / Leads</div>
+      <div style="color: var(--muted); font-size: 20px; margin: 0 8px; flex-shrink: 0;">→</div>
+      <div style="background: var(--white); color: var(--ink); padding: 14px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--rule); box-shadow: var(--card-shadow);">Teams</div>
+      <div style="color: var(--muted); font-size: 20px; margin: 0 8px; flex-shrink: 0;">→</div>
+      <div style="background: var(--bg); color: var(--ink-mid); padding: 14px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--rule);">Congregation</div>
+    </div>
+
+    <div class="finding" style="--accent: #d94f3d;">
+      <div class="finding-header">
+        <div class="finding-icon">📡</div>
+        <div>
+          <div class="finding-title">Campus pastors are filling a communication vacuum</div>
+          <div class="finding-category">Named by multiple campus respondents</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>There is near-zero proactive communication from central to campuses about Next Steps. Campus pastors aren't asking for more control — they're asking for more contact. In the absence of regular direction, they fill the gap by adapting independently. That's not autonomy by design; it's drift by default.</p>
+        <p>Additionally, changes announced from the platform (livestream, stage) before campuses are briefed create confusion and questions from congregations that campus teams aren't prepared to answer.</p>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"On a campus level there has been next to no communication around Next Steps from central specifically."</div>
+        <div class="quote-attr">Campus Pastor</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div id="panel-actions" class="panel">
+    <div class="section-header">
+      <div class="section-eyebrow">For Chris & Gabby</div>
+      <div class="section-title">What's in your lane right now</div>
+      <div class="section-sub">Ranked by what you can move without sign-off, and what requires a decision above your scope.</div>
+    </div>
+
+    <div class="section-eyebrow" style="margin-bottom: 16px;">Move now — no sign-off needed</div>
+
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div>
+        <div class="action-title">Define the Connect → Discover handoff standard</div>
+        <div class="action-body">Write the protocol — what a successful handoff looks like, what the follow-up SLA is, what "closed loop" means. One page. Present it to campus pastors and ask them to name who owns it at their campus. You can't enforce it yet, but you can establish the standard and name the gap when it isn't met.</div>
+        <div class="action-tags">
+          <span class="badge badge-high">Pipeline</span>
+          <span class="badge badge-yours">Your scope</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div>
+        <div class="action-title">Build a manual conversion funnel dashboard</div>
+        <div class="action-body">Don't wait for Rock to be rebuilt. Build a simple spreadsheet tracking Connect card → Discover enrollment → Essentials completion → Group/Team join, per campus, updated monthly. Pull numbers manually from whoever owns Rock access. This creates the artifact that makes the data conversation real and positions you to make the case for a proper Rock view.</div>
+        <div class="action-tags">
+          <span class="badge badge-medium">Data</span>
+          <span class="badge badge-yours">Your scope</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div>
+        <div class="action-title">Start a monthly campus communication rhythm</div>
+        <div class="action-body">The clearest ask from campus pastors is regular, proactive contact. A monthly async check-in: what's working at Vacaville, one question to campuses, space to surface blockers. Low lift, high signal. Builds relationship capital to eventually hold campuses to the playbook.</div>
+        <div class="action-tags">
+          <span class="badge badge-medium">Governance</span>
+          <span class="badge badge-yours">Your scope</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">4</div>
+      <div>
+        <div class="action-title">Audit Essentials mid-series attrition</div>
+        <div class="action-body">Sessions 2–3 is named as the drop-off point. Before deciding whether to shorten Essentials, you need completion rate data by session. Is it scheduling conflict? Content? Lack of coach follow-up between sessions? The fix depends entirely on the diagnosis. Start by pulling whatever completion data exists.</div>
+        <div class="action-tags">
+          <span class="badge badge-high">Pipeline</span>
+          <span class="badge badge-yours">Your scope</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-bottom: 16px;">Requires a decision above your scope</div>
+
+    <div class="action-item" style="border-left: 4px solid var(--muted); opacity: 0.85;">
+      <div class="action-num" style="background: var(--muted);">A</div>
+      <div>
+        <div class="action-title">Set the centralization policy</div>
+        <div class="action-body">What can campuses adapt, and what is non-negotiable? This decision needs to come from Pastor Joseph or exec-level, not from Chris & Gabby. But you can frame the problem, present the two positions from the data, and bring a recommendation to the right room. Without a stated policy, drift is the default outcome.</div>
+        <div class="action-tags">
+          <span class="badge badge-high">Execution</span>
+          <span class="badge badge-above">Needs Pastor Joseph</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item" style="border-left: 4px solid var(--muted); opacity: 0.85;">
+      <div class="action-num" style="background: var(--muted);">B</div>
+      <div>
+        <div class="action-title">Commission a Rock Next Steps view</div>
+        <div class="action-body">The data infrastructure gap requires IT access and likely a Rock admin. Make the request, frame it as essential to measuring program effectiveness, and attach the conversion funnel template you've already built. This takes the ask from abstract to concrete.</div>
+        <div class="action-tags">
+          <span class="badge badge-medium">Data</span>
+          <span class="badge badge-above">Needs Rock admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-bottom: 16px;">The one move to make first</div>
+
+    <div class="finding" style="--accent: var(--purple); background: var(--purple-light);">
+      <div class="finding-header">
+        <div class="finding-icon">🎯</div>
+        <div>
+          <div class="finding-title">Turn this survey into a one-page brief for Pastor Joseph</div>
+          <div class="finding-category">Frame it as: here's what we're moving on, here's the two decisions only you can make</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>Don't present this as "here's what people said." Present it as: here's the diagnosis, here are the actions in our lane that we're already moving on, and here are the two decisions that are yours to make — centralization policy and Rock infrastructure.</p>
+        <p>That positions Chris & Gabby as operators, not reporters. It makes the ask specific. And it gets the blockers unstuck faster than a general debrief would.</p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+  // Tab navigation
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Build dot plot — each dot = one respondent on a 1–10 axis
+  function buildDotPlot(containerId, values, accentColor) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const track = document.createElement('div');
+    track.className = 'dot-plot-track';
+
+    const axis = document.createElement('div');
+    axis.className = 'dot-plot-axis';
+    track.appendChild(axis);
+
+    // Stack dots that share the same value
+    const counts = {};
+    values.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+
+    values.forEach(v => {
+      const pct = ((v - 1) / 9) * 96; // map 1–10 to 0–96%
+      const dot = document.createElement('div');
+      dot.className = 'dot-plot-dot';
+      dot.style.left = pct + '%';
+      dot.style.background = accentColor;
+      dot.title = `Rating: ${v}`;
+      track.appendChild(dot);
+    });
+
+    const labels = document.createElement('div');
+    labels.className = 'dot-plot-labels';
+    for (let i = 1; i <= 10; i++) {
+      const lbl = document.createElement('div');
+      lbl.className = 'dot-plot-label';
+      lbl.textContent = i;
+      labels.appendChild(lbl);
+    }
+
+    const legend = document.createElement('div');
+    legend.style.cssText = 'font-family: DM Mono, monospace; font-size: 9px; color: var(--muted); margin-top: 8px; letter-spacing: 0.06em; text-transform: uppercase;';
+    legend.textContent = '● = 1 respondent';
+
+    container.appendChild(track);
+    container.appendChild(labels);
+    container.appendChild(legend);
+  }
+
+  buildDotPlot('dots-q5',  [8,4,10,7,7,8,5,7],  '#d9923d');
+  buildDotPlot('dots-q18', [8,7,10,8,8,9,8,9],  '#2d9e6b');
+  buildDotPlot('dots-q23', [7,6,10,7,7,6,7,8],  '#5B4FE8');
+  buildDotPlot('q5-chart',  [8,4,10,7,7,8,5,7], '#d9923d');
+  buildDotPlot('q18-chart', [8,7,10,8,8,9,8,9], '#2d9e6b');
+</script>
+
+</body>
+</html>
